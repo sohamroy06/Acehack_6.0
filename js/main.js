@@ -8,12 +8,12 @@ import { initThreeHorizon } from './three-scene.js';
 async function bootstrap() {
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  await runIntroLoader(prefersReducedMotion);
+
   initNavigation();
   initHeroBackdrop(prefersReducedMotion);
   initCityExperience(prefersReducedMotion);
   initThreeHorizon(prefersReducedMotion);
-
-  await runIntroLoader(prefersReducedMotion);
 
   playHeroEntrance(prefersReducedMotion);
   initScrollAnimations(prefersReducedMotion);
