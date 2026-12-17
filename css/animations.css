@@ -1,0 +1,113 @@
+/* CSS Ambient Motion, Palm Sway & Restrained Neon Accents */
+@keyframes scrollDrop {
+  0% {
+    transform: translateY(-100%);
+  }
+  50% {
+    transform: translateY(0%);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+.scroll-line-inner {
+  animation: scrollDrop 2.4s var(--ease-out-expo) infinite;
+}
+
+/* Cinematic slow pan/zoom camera glide on the hero skyline */
+@keyframes heroCinemaPan {
+  0% {
+    transform: scale(1.07) translate3d(0%, 0%, 0);
+  }
+  50% {
+    transform: scale(1.13) translate3d(-1.4%, -0.6%, 0);
+  }
+  100% {
+    transform: scale(1.07) translate3d(0%, 0%, 0);
+  }
+}
+
+.hero-bg-image.is-idle-drift {
+  animation: heroCinemaPan 24s ease-in-out infinite;
+}
+
+/* Gentle tropical coastal wind sway on foreground SVG palms */
+@keyframes palmSwayLeft {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(1.6deg);
+  }
+}
+
+@keyframes palmSwayRight {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-1.4deg);
+  }
+}
+
+.palm-sway-left {
+  animation: palmSwayLeft 7.5s ease-in-out infinite;
+}
+
+.palm-sway-right {
+  animation: palmSwayRight 8.5s ease-in-out infinite;
+}
+
+/* Subtle restrained neon flicker on finale "STAY TUNED." */
+@keyframes neonRestrained {
+  0%,
+  18%,
+  22%,
+  64%,
+  66%,
+  100% {
+    opacity: 1;
+    text-shadow: 0 0 18px rgba(232, 76, 145, 0.3);
+  }
+  20%,
+  65% {
+    opacity: 0.78;
+    text-shadow: none;
+  }
+}
+
+.finale-stay-tuned {
+  animation: neonRestrained 7s linear infinite;
+}
+
+/* Reduced Motion Compliance */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .scroll-line-inner,
+  .hero-bg-image.is-idle-drift,
+  .palm-sway-left,
+  .palm-sway-right,
+  .finale-stay-tuned {
+    animation: none;
+  }
+
+  .scroll-line-inner {
+    transform: translateY(0);
+  }
+
+  .hero-bg-image {
+    transform: scale(1.02);
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

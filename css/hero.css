@@ -1,0 +1,214 @@
+/* Experience A: Cinematic Hero with Live Atmospheric Backdrop */
+.hero-section {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-top: calc(var(--nav-height) + 3rem);
+  padding-bottom: clamp(4.75rem, 9.5vh, 6.75rem);
+  overflow: hidden;
+  background-color: var(--color-bg);
+}
+
+.hero-media {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.hero-bg-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+  transform: scale(1.08);
+  will-change: transform;
+}
+
+.hero-cinema-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+.hero-scrim-base {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: linear-gradient(
+    180deg,
+    rgba(17, 17, 22, 0.72) 0%,
+    rgba(17, 17, 22, 0.2) 38%,
+    rgba(17, 17, 22, 0.64) 72%,
+    rgba(17, 17, 22, 0.96) 100%
+  );
+}
+
+.hero-scrim-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: radial-gradient(
+    ellipse at 24% 68%,
+    rgba(17, 17, 22, 0.76) 0%,
+    rgba(17, 17, 22, 0.22) 56%,
+    rgba(17, 17, 22, 0.68) 100%
+  );
+}
+
+.hero-foreground-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.palm-sway-left {
+  transform-origin: 106px 900px;
+}
+
+.palm-sway-right {
+  transform-origin: 1330px 900px;
+}
+
+.hero-container {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) auto;
+  align-items: end;
+  gap: 2.5rem;
+}
+
+.hero-main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.hero-script-kicker .vice-script {
+  display: inline-block;
+  font-size: clamp(2.15rem, 4.4vw, 3.65rem);
+  transform: rotate(-3deg);
+  transform-origin: left center;
+  margin-bottom: -0.25rem;
+}
+
+/* GTA V Pricedown-inspired bold condensed display */
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(3.9rem, 10.2vw, 9.25rem);
+  font-weight: 400;
+  line-height: 0.88;
+  letter-spacing: -0.015em;
+  color: var(--color-text);
+  text-wrap: balance;
+  text-shadow:
+    0 5px 0 rgba(17, 17, 22, 0.92),
+    0 18px 42px rgba(0, 0, 0, 0.72);
+}
+
+.hero-title-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+
+.hero-title-line > span {
+  display: inline-block;
+}
+
+.hero-sub {
+  font-family: var(--font-body);
+  font-size: clamp(0.875rem, 1.25vw, 1.0625rem);
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  margin-top: 0.5rem;
+}
+
+/* Clean Typographic Edition Stamp (Replaces AI HUD box) */
+.hero-edition-stamp {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  padding-bottom: 0.35rem;
+}
+
+.edition-stamp-num {
+  font-family: var(--font-display);
+  font-size: clamp(3.75rem, 6.5vw, 5.75rem);
+  line-height: 0.82;
+  letter-spacing: -0.02em;
+  color: var(--color-accent);
+  text-shadow: 0 4px 0 rgba(17, 17, 22, 0.9);
+}
+
+.edition-stamp-label {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--color-text);
+  margin-top: 0.4rem;
+}
+
+/* Scroll Cue */
+.hero-scroll-cue {
+  position: absolute;
+  left: 50%;
+  bottom: 1.4rem;
+  transform: translateX(-50%);
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.25rem 0.75rem;
+}
+
+.scroll-cue-text {
+  font-family: var(--font-body);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  transition: color 0.18s ease;
+}
+
+.hero-scroll-cue:hover .scroll-cue-text {
+  color: var(--color-accent);
+}
+
+.scroll-line {
+  width: 1px;
+  height: 26px;
+  background-color: var(--color-border);
+  overflow: hidden;
+  position: relative;
+}
+
+.scroll-line-inner {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-accent);
+  transform: translateY(-100%);
+}

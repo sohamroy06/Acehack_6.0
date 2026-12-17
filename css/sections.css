@@ -1,0 +1,426 @@
+/* Shared Section Architecture */
+.section {
+  position: relative;
+  padding-block: var(--section-pad-y);
+  background-color: var(--color-bg);
+}
+
+.section-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+  align-items: end;
+  gap: 2rem;
+  margin-bottom: clamp(2rem, 4vw, 3.25rem);
+  padding-bottom: 1.75rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.section-script {
+  display: inline-block;
+  font-size: clamp(1.65rem, 2.8vw, 2.35rem);
+  transform: rotate(-2deg);
+  transform-origin: left center;
+  margin-bottom: 0.1rem;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.85rem, 5.8vw, 5.25rem);
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: -0.015em;
+  color: var(--color-text);
+  text-wrap: balance;
+  text-shadow: 0 3px 0 rgba(0, 0, 0, 0.55);
+}
+
+.section-intro {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+
+/* SECTION 1: THE CITY */
+.city-section {
+  border-top: 1px solid var(--color-border);
+}
+
+.city-controls-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.district-tabs {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  padding: 0.35rem;
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.district-tab {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  padding: 0.6rem 1.15rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition:
+    background-color 0.2s var(--ease-out-expo),
+    color 0.2s var(--ease-out-expo);
+}
+
+.district-tab:hover {
+  color: var(--color-text);
+}
+
+.district-tab.is-active {
+  background-color: var(--color-accent);
+  color: var(--color-bg);
+}
+
+.district-step-arrows {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+.step-btn {
+  width: 42px;
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+  transition:
+    border-color 0.18s var(--ease-out-expo),
+    color 0.18s var(--ease-out-expo);
+}
+
+.step-btn:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.district-counter {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+  min-width: 52px;
+  text-align: center;
+}
+
+/* Interactive City Photography Viewport */
+.city-stage-wrapper {
+  perspective: 1400px;
+}
+
+.city-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  overflow: hidden;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.city-image-layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.city-image-layer.is-active {
+  opacity: 1;
+  z-index: 2;
+}
+
+.city-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.03);
+}
+
+.city-stage-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(17, 17, 22, 0.16) 0%,
+    rgba(17, 17, 22, 0.08) 42%,
+    rgba(17, 17, 22, 0.9) 100%
+  );
+}
+
+.city-caption-bar {
+  position: absolute;
+  left: clamp(1.5rem, 3.5vw, 3rem);
+  right: clamp(1.5rem, 3.5vw, 3rem);
+  bottom: clamp(1.5rem, 3.5vw, 2.75rem);
+  z-index: 5;
+  max-width: 640px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.city-caption-script {
+  font-size: clamp(1.5rem, 2.6vw, 2.15rem);
+  transform: rotate(-2deg);
+  transform-origin: left center;
+}
+
+.city-caption-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.15rem, 4vw, 3.4rem);
+  font-weight: 400;
+  line-height: 0.94;
+  letter-spacing: -0.01em;
+  color: var(--color-text);
+  text-shadow: 0 3px 0 rgba(0, 0, 0, 0.6);
+}
+
+.city-caption-desc {
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--color-text-muted);
+}
+
+/* SECTION 3: THE SIXTH EDITION (GTA EDITORIAL POSTER SPREAD) */
+.edition-section {
+  background-color: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.edition-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr);
+  gap: clamp(2.5rem, 6vw, 5.5rem);
+  align-items: center;
+}
+
+.edition-poster-frame {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(2rem, 4vw, 3.5rem);
+  background: linear-gradient(155deg, rgba(17, 17, 22, 0.92) 0%, rgba(27, 27, 34, 0.65) 100%);
+  border: 1px solid var(--color-border-strong);
+}
+
+.edition-big-num {
+  font-family: var(--font-display);
+  font-size: clamp(8rem, 17vw, 15rem);
+  line-height: 0.78;
+  letter-spacing: -0.03em;
+  color: var(--color-text);
+  text-shadow:
+    6px 6px 0 var(--color-accent),
+    0 18px 40px rgba(0, 0, 0, 0.65);
+}
+
+.edition-poster-script {
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  margin-top: -0.5rem;
+  margin-left: 0.35rem;
+  transform: rotate(-4deg);
+}
+
+.edition-copy-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.edition-headline {
+  margin-bottom: 1.15rem;
+}
+
+.edition-lead {
+  font-size: clamp(1.125rem, 1.8vw, 1.375rem);
+  line-height: 1.55;
+  color: var(--color-text-muted);
+  max-width: 56ch;
+  margin-bottom: 2.5rem;
+}
+
+.edition-beats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.edition-beat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.beat-title {
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  color: var(--color-text);
+}
+
+.beat-body {
+  font-size: 0.9625rem;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+
+/* SECTION 4: COMING SOON FINALE */
+.finale-section {
+  position: relative;
+  min-height: 86vh;
+  display: flex;
+  align-items: center;
+  padding-block: clamp(6rem, 12vw, 9rem);
+  overflow: hidden;
+  background-color: var(--color-bg);
+}
+
+.finale-media {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.finale-bg-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 60%;
+}
+
+.finale-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(17, 17, 22, 0.88) 0%,
+    rgba(17, 17, 22, 0.54) 45%,
+    rgba(17, 17, 22, 0.94) 100%
+  );
+}
+
+.finale-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.15rem;
+}
+
+.finale-script {
+  font-size: clamp(2rem, 4vw, 3.15rem);
+  transform: rotate(-3deg);
+}
+
+.finale-title {
+  font-family: var(--font-display);
+  font-size: clamp(3.35rem, 9vw, 8rem);
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: -0.015em;
+  color: var(--color-text);
+  text-wrap: balance;
+  text-shadow:
+    0 5px 0 rgba(17, 17, 22, 0.9),
+    0 20px 44px rgba(0, 0, 0, 0.72);
+}
+
+.finale-title span {
+  display: block;
+}
+
+.finale-title .accent-dot {
+  display: inline;
+}
+
+.finale-stay-tuned {
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 1.8vw, 1.35rem);
+  font-weight: 700;
+  letter-spacing: 0.32em;
+  color: var(--color-accent);
+  margin-top: 0.75rem;
+}
+
+/* Minimal Footer */
+.site-footer {
+  background-color: var(--color-bg);
+  border-top: 1px solid var(--color-border);
+  padding-block: 1.75rem;
+}
+
+.footer-inner {
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.footer-left {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.footer-brand {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  letter-spacing: 0.03em;
+  color: var(--color-text);
+}
+
+.footer-status {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--color-text-muted);
+}
+
+.footer-top-link {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  padding: 0.5rem 0;
+  transition: color 0.18s var(--ease-out-expo);
+}
+
+.footer-top-link:hover {
+  color: var(--color-accent);
+}
