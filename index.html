@@ -30,22 +30,19 @@
       {
         "imports": {
           "gsap": "https://esm.sh/gsap@3.15.1",
-          "gsap/ScrollTrigger": "https://esm.sh/gsap@3.15.1/ScrollTrigger",
-          "three": "https://esm.sh/three@0.187.0",
-          "three/": "https://esm.sh/three@0.187.0/"
+          "gsap/ScrollTrigger": "https://esm.sh/gsap@3.15.1/ScrollTrigger"
         }
       }
     </script>
 
     <!-- Modular Stylesheets -->
-    <link rel="stylesheet" href="./css/variables.css?v=202612171604" />
-    <link rel="stylesheet" href="./css/global.css?v=202612171604" />
-    <link rel="stylesheet" href="./css/navigation.css?v=202612171604" />
-    <link rel="stylesheet" href="./css/hero.css?v=202612171604" />
-    <link rel="stylesheet" href="./css/sections.css?v=202612171604" />
-    <link rel="stylesheet" href="./css/three-scene.css?v=202612171604" />
-    <link rel="stylesheet" href="./css/animations.css?v=202612171604" />
-    <link rel="stylesheet" href="./css/responsive.css?v=202612171604" />
+    <link rel="stylesheet" href="./css/variables.css?v=202612171658" />
+    <link rel="stylesheet" href="./css/global.css?v=202612171658" />
+    <link rel="stylesheet" href="./css/navigation.css?v=202612171658" />
+    <link rel="stylesheet" href="./css/hero.css?v=202612171658" />
+    <link rel="stylesheet" href="./css/sections.css?v=202612171658" />
+    <link rel="stylesheet" href="./css/animations.css?v=202612171658" />
+    <link rel="stylesheet" href="./css/responsive.css?v=202612171658" />
   </head>
   <body>
     <a class="skip-link" href="#prologue">Skip to content</a>
@@ -54,7 +51,7 @@
     <div id="intro-loader" class="intro-loader" aria-label="Loading experience" role="status">
       <div class="loader-backdrop" aria-hidden="true">
         <img
-          src="./src/assets/images/hero_skyline_1797417785939.jpg?v=202612171604"
+          src="./src/assets/images/hero_skyline_1797417785939.jpg?v=202612171658"
           alt=""
           class="loader-backdrop-image"
           fetchpriority="high"
@@ -103,8 +100,7 @@
 
         <nav class="nav-links" aria-label="Primary sections">
           <a href="#prologue" class="nav-link is-active" data-nav-target="prologue">Prologue</a>
-          <a href="#the-city" class="nav-link" data-nav-target="the-city">The City</a>
-          <a href="#the-horizon" class="nav-link" data-nav-target="the-horizon">The Horizon</a>
+          <!-- <a href="#the-city" class="nav-link" data-nav-target="the-city">The City</a> -->
           <a href="#sixth-edition" class="nav-link" data-nav-target="sixth-edition">Sixth Edition</a>
           <a href="#coming-soon" class="nav-link" data-nav-target="coming-soon">Coming Soon</a>
         </nav>
@@ -132,8 +128,7 @@
         <span class="vice-script mobile-menu-script">Edition VI</span>
         <nav class="mobile-menu-links" aria-label="Mobile sections">
           <a href="#prologue" class="mobile-nav-link" data-nav-target="prologue">Prologue</a>
-          <a href="#the-city" class="mobile-nav-link" data-nav-target="the-city">The City</a>
-          <a href="#the-horizon" class="mobile-nav-link" data-nav-target="the-horizon">The Horizon</a>
+          <!-- <a href="#the-city" class="mobile-nav-link" data-nav-target="the-city">The City</a> -->
           <a href="#sixth-edition" class="mobile-nav-link" data-nav-target="sixth-edition">Sixth Edition</a>
           <a href="#coming-soon" class="mobile-nav-link" data-nav-target="coming-soon">Coming Soon</a>
         </nav>
@@ -147,7 +142,7 @@
         <!-- Layered Animated Cinema Backdrop -->
         <div class="hero-media" id="hero-media" aria-hidden="true">
           <img
-            src="./src/assets/images/hero_skyline_1797417785939.jpg?v=202612171604"
+            src="./src/assets/images/hero_skyline_1797417785939.jpg?v=202612171658"
             alt="Twilight coastal metropolis skyline with silhouetted palm trees and neon reflections"
             class="hero-bg-image"
             id="hero-bg-image"
@@ -216,7 +211,7 @@
         </div>
 
         <!-- Subtle Scroll Invitation -->
-        <a href="#the-city" class="hero-scroll-cue js-hero-reveal" aria-label="Scroll to explore The City">
+        <a href="#sixth-edition" class="hero-scroll-cue js-hero-reveal" aria-label="Scroll to explore The Sixth Edition">
           <span class="scroll-cue-text">Explore</span>
           <span class="scroll-line" aria-hidden="true">
             <span class="scroll-line-inner"></span>
@@ -224,7 +219,7 @@
         </a>
       </section>
 
-      <!-- EXPERIENCE B · SECTION 1: THE CITY -->
+      <!-- City experience temporarily disabled; retain this markup for future use.
       <section id="the-city" class="section city-section" aria-labelledby="city-heading">
         <div class="section-container">
           <div class="section-header js-scroll-reveal">
@@ -238,7 +233,6 @@
             </p>
           </div>
 
-          <!-- District Switcher Controls -->
           <div class="city-controls-bar js-scroll-reveal">
             <div class="district-tabs" role="tablist" aria-label="City districts">
               <button
@@ -314,12 +308,11 @@
             </div>
           </div>
 
-          <!-- Interactive Perspectives Cinema Frame (Clean Widescreen, No AI HUD Brackets) -->
           <div class="city-stage-wrapper js-scroll-reveal" id="city-stage-wrapper">
             <div class="city-stage" id="city-stage">
               <div class="city-image-layer is-active" data-district-panel="coastal">
                 <img
-                  src="./src/assets/images/city_coastal_dusk_1797417787438.jpg?v=202612171604"
+                  src="./src/assets/images/city_coastal_dusk_1797417787438.jpg?v=202612171658"
                   alt="Palm-lined coastal boulevard at dusk with subtle pink neon facade reflections"
                   class="city-photo"
                   referrerpolicy="no-referrer"
@@ -327,7 +320,7 @@
               </div>
               <div class="city-image-layer" data-district-panel="downtown">
                 <img
-                  src="./src/assets/images/city_downtown_rain_1797417787281.jpg?v=202612171604"
+                  src="./src/assets/images/city_downtown_rain_1797417787281.jpg?v=202612171658"
                   alt="Rain-slicked metropolitan street canyon shrouded in low night mist"
                   class="city-photo"
                   referrerpolicy="no-referrer"
@@ -335,7 +328,7 @@
               </div>
               <div class="city-image-layer" data-district-panel="overpass">
                 <img
-                  src="./src/assets/images/city_overpass_horizon_1797417787802.jpg?v=202612171604"
+                  src="./src/assets/images/city_overpass_horizon_1797417787802.jpg?v=202612171658"
                   alt="Elevated concrete highway overpasses leading toward a glowing downtown skyline"
                   class="city-photo"
                   referrerpolicy="no-referrer"
@@ -343,7 +336,7 @@
               </div>
               <div class="city-image-layer" data-district-panel="alley">
                 <img
-                  src="./src/assets/images/city_neon_alley_1797417789047.jpg?v=202612171604"
+                  src="./src/assets/images/city_neon_alley_1797417789047.jpg?v=202612171658"
                   alt="Atmospheric backstreet alleyway with steam and distant pink neon puddle reflections"
                   class="city-photo"
                   referrerpolicy="no-referrer"
@@ -352,7 +345,6 @@
 
               <div class="city-stage-scrim" aria-hidden="true"></div>
 
-              <!-- Active District Editorial Caption -->
               <div class="city-caption-bar">
                 <span class="vice-script city-caption-script" id="district-mood">Twilight Boulevard</span>
                 <h3 class="city-caption-title" id="district-title">COASTAL DUSK</h3>
@@ -364,86 +356,9 @@
           </div>
         </div>
       </section>
+      -->
 
-      <!-- EXPERIENCE B · SECTION 2: THE HORIZON (THREE.JS MINIATURE NIGHTTIME CITY) -->
-      <section id="the-horizon" class="section horizon-section" aria-labelledby="horizon-heading">
-        <div class="horizon-header section-container js-scroll-reveal">
-          <div class="section-header">
-            <div class="section-header-left">
-              <span class="vice-script section-script">Nightfall</span>
-              <h2 id="horizon-heading" class="section-title">THE HORIZON</h2>
-            </div>
-            <p class="section-intro">
-              An elevated midnight perspective of the district grid. Drag to orbit across stationary
-              skyscrapers, streetlamp corridors, and coordinated avenue traffic.
-            </p>
-          </div>
-        </div>
-
-        <div class="three-viewport-shell" id="three-viewport-shell">
-          <div class="three-canvas-mount" id="three-canvas-mount" aria-label="Interactive 3D miniature nighttime city"></div>
-
-          <div class="three-fallback" id="three-fallback" hidden>
-            <img
-              src="./src/assets/images/city_overpass_horizon_1797417787802.jpg?v=202612171604"
-              alt="Elevated dusk view of the city skyline"
-              class="three-fallback-img"
-              referrerpolicy="no-referrer"
-            />
-            <div class="three-fallback-scrim"></div>
-            <div class="three-fallback-copy">
-              <span class="vice-script">The Horizon</span>
-              <p>3D preview is unavailable on this device. Viewing static skyline perspective.</p>
-            </div>
-          </div>
-
-          <!-- Clean Unboxed Camera Caption -->
-          <div class="three-top-label">
-            <span class="three-view-caption" id="three-camera-label">Isometric Overview</span>
-          </div>
-
-          <!-- Collapsible Bottom Control Dock -->
-          <div class="three-dock-wrapper" id="three-dock-wrapper">
-            <button
-              type="button"
-              class="dock-collapse-btn"
-              id="dock-collapse-btn"
-              aria-expanded="true"
-              aria-controls="three-dock"
-            >
-              <span id="dock-collapse-text">Hide Controls</span>
-            </button>
-
-            <div class="three-dock" id="three-dock" role="toolbar" aria-label="3D city viewport controls">
-              <div class="dock-group">
-                <span class="dock-group-label">View</span>
-                <div class="dock-segmented">
-                  <button type="button" class="dock-btn is-active" data-camera-preset="isometric">
-                    Isometric
-                  </button>
-                  <button type="button" class="dock-btn" data-camera-preset="waterfront">
-                    Waterfront
-                  </button>
-                  <button type="button" class="dock-btn" data-camera-preset="skyline">
-                    Skyline
-                  </button>
-                </div>
-              </div>
-
-              <div class="dock-divider" aria-hidden="true"></div>
-
-              <div class="dock-group">
-                <span class="dock-group-label">Traffic</span>
-                <button type="button" class="dock-btn is-active" id="traffic-toggle-btn" aria-pressed="true">
-                  Active Flow
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- EXPERIENCE B · SECTION 3: THE SIXTH EDITION (REDESIGNED GTA EDITORIAL POSTER SPREAD) -->
+      <!-- EXPERIENCE B · SECTION 1: THE SIXTH EDITION (REDESIGNED GTA EDITORIAL POSTER SPREAD) -->
       <section id="sixth-edition" class="section edition-section" aria-labelledby="edition-heading">
         <div class="section-container">
           <div class="edition-spread">
@@ -488,7 +403,7 @@
       <section id="coming-soon" class="finale-section" aria-labelledby="finale-heading">
         <div class="finale-media" aria-hidden="true">
           <img
-            src="./src/assets/images/finale_skyline_1797417789538.jpg?v=202612171604"
+            src="./src/assets/images/finale_skyline_1797417789538.jpg?v=202612171658"
             alt="Midnight coastal bay looking toward a distant illuminated city skyline"
             class="finale-bg-image"
             id="finale-bg-image"
@@ -523,6 +438,6 @@
     </footer>
 
     <!-- Modular Vanilla JavaScript -->
-    <script type="module" src="./js/main.js?v=202612171604"></script>
+    <script type="module" src="./js/main.js?v=202612171658"></script>
   </body>
 </html>

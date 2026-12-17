@@ -73,7 +73,6 @@ export function playHeroEntrance(prefersReducedMotion) {
 
 /**
  * Initializes GSAP ScrollTrigger parallax and section reveal animations.
- * Never touches Three.js object transforms.
  * @param {boolean} prefersReducedMotion
  */
 export function initScrollAnimations(prefersReducedMotion) {

@@ -92,35 +92,6 @@
     font-size: 0.875rem;
   }
 
-  .three-viewport-shell {
-    height: clamp(440px, 68vh, 580px);
-  }
-
-  .three-top-label {
-    top: 0.85rem;
-    left: 0.85rem;
-  }
-
-  .three-dock-wrapper {
-    bottom: 12px;
-    max-width: 96vw;
-  }
-
-  .three-dock {
-    gap: 0.75rem;
-    padding: 0.5rem 0.75rem;
-  }
-
-  .dock-group-label {
-    display: none;
-  }
-
-  .dock-btn {
-    min-height: 44px;
-    padding: 0.5rem 0.75rem;
-    font-size: 0.75rem;
-  }
-
   .step-btn {
     width: 44px;
     height: 44px;
