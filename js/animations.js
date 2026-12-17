@@ -11,6 +11,7 @@ export function playHeroEntrance(prefersReducedMotion) {
   const heroBg = document.getElementById('hero-bg-image');
   const heroLines = document.querySelectorAll('.js-hero-line');
   const heroReveals = document.querySelectorAll('.js-hero-reveal');
+  const siteNav = document.getElementById('site-nav');
 
   if (prefersReducedMotion) {
     gsap.set([heroLines, heroReveals], { opacity: 1, y: 0, yPercent: 0 });
@@ -18,7 +19,7 @@ export function playHeroEntrance(prefersReducedMotion) {
   }
 
   const tl = gsap.timeline({
-    defaults: { ease: 'power3.out' },
+    defaults: { ease: 'power2.out' },
     onComplete: () => {
       if (heroBg) {
         heroBg.classList.add('is-idle-drift');
@@ -29,33 +30,44 @@ export function playHeroEntrance(prefersReducedMotion) {
   if (heroBg) {
     tl.fromTo(
       heroBg,
-      { scale: 1.15, opacity: 0.72 },
-      { scale: 1.07, opacity: 1, duration: 1.35, ease: 'power2.out' },
+      { scale: 1.14, opacity: 0.3 },
+      { scale: 1.06, opacity: 1, duration: 1.4, ease: 'power2.out' },
       0
+    );
+  }
+
+  if (siteNav) {
+    tl.fromTo(
+      siteNav,
+      { opacity: 0, y: -14 },
+      { opacity: 1, y: 0, duration: 0.85, ease: 'power2.out' },
+      0.08
     );
   }
 
   tl.fromTo(
     heroLines,
-    { yPercent: 108, opacity: 0 },
+    { yPercent: 108, opacity: 0, filter: 'blur(6px)' },
     {
       yPercent: 0,
       opacity: 1,
-      duration: 0.85,
+      filter: 'blur(0px)',
+      duration: 0.95,
       stagger: 0.12,
-      ease: 'power4.out',
+      ease: 'power2.out',
     },
-    0.15
+    0.18
   ).fromTo(
     heroReveals,
-    { y: 20, opacity: 0 },
+    { y: 18, opacity: 0, filter: 'blur(4px)' },
     {
       y: 0,
       opacity: 1,
-      duration: 0.7,
+      filter: 'blur(0px)',
+      duration: 0.8,
       stagger: 0.08,
     },
-    0.4
+    0.25
   );
 }
 

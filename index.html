@@ -38,31 +38,58 @@
     </script>
 
     <!-- Modular Stylesheets -->
-    <link rel="stylesheet" href="./css/variables.css" />
-    <link rel="stylesheet" href="./css/global.css" />
-    <link rel="stylesheet" href="./css/navigation.css" />
-    <link rel="stylesheet" href="./css/hero.css" />
-    <link rel="stylesheet" href="./css/sections.css" />
-    <link rel="stylesheet" href="./css/three-scene.css" />
-    <link rel="stylesheet" href="./css/animations.css" />
-    <link rel="stylesheet" href="./css/responsive.css" />
+    <link rel="stylesheet" href="./css/variables.css?v=202612171604" />
+    <link rel="stylesheet" href="./css/global.css?v=202612171604" />
+    <link rel="stylesheet" href="./css/navigation.css?v=202612171604" />
+    <link rel="stylesheet" href="./css/hero.css?v=202612171604" />
+    <link rel="stylesheet" href="./css/sections.css?v=202612171604" />
+    <link rel="stylesheet" href="./css/three-scene.css?v=202612171604" />
+    <link rel="stylesheet" href="./css/animations.css?v=202612171604" />
+    <link rel="stylesheet" href="./css/responsive.css?v=202612171604" />
   </head>
   <body>
     <a class="skip-link" href="#prologue">Skip to content</a>
 
-    <!-- Step 1: Minimal Cinema Loader Curtain -->
+    <!-- Cinematic Intro Loader -->
     <div id="intro-loader" class="intro-loader" aria-label="Loading experience" role="status">
+      <div class="loader-backdrop" aria-hidden="true">
+        <img
+          src="./src/assets/images/hero_skyline_1797417785939.jpg?v=202612171604"
+          alt=""
+          class="loader-backdrop-image"
+          fetchpriority="high"
+        />
+      </div>
+      <div class="loader-meta loader-meta-top" aria-hidden="true">
+        <span>COMING SOON</span>
+        <span class="loader-meta-center">THE SIXTH EDITION</span>
+        <span>EDITION VI</span>
+      </div>
       <div class="loader-inner">
-        <div class="loader-title-lockup">
-          <span class="loader-script">Coming Soon</span>
-          <span class="loader-wordmark">THE SIXTH EDITION</span>
-        </div>
-        <div class="loader-track" aria-hidden="true">
-          <div class="loader-bar" id="loader-bar"></div>
-        </div>
-        <div class="loader-percent-row">
+        <span class="loader-script">Coming Soon</span>
+        <span class="loader-wordmark" aria-hidden="true">VI</span>
+        <span class="loader-edition">THE SIXTH EDITION</span>
+        <div
+          class="loader-progress"
+          id="loader-progress"
+          role="progressbar"
+          aria-label="Loading experience"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+        >
+          <span class="loader-status" aria-hidden="true">LOADING</span>
+          <span class="loader-dots" aria-hidden="true">
+            <span class="loader-dot"></span>
+            <span class="loader-dot"></span>
+            <span class="loader-dot"></span>
+          </span>
           <span class="loader-percent" id="loader-percent">00%</span>
         </div>
+      </div>
+      <div class="loader-meta loader-meta-bottom" aria-hidden="true">
+        <span class="loader-tagline">A NEW CHAPTER. A NEW WORLD. A NEW STORY.</span>
+        <span>LOADING EXPERIENCE</span>
       </div>
     </div>
 
@@ -120,7 +147,7 @@
         <!-- Layered Animated Cinema Backdrop -->
         <div class="hero-media" id="hero-media" aria-hidden="true">
           <img
-            src="./src/assets/images/hero_skyline_1797417785939.jpg"
+            src="./src/assets/images/hero_skyline_1797417785939.jpg?v=202612171604"
             alt="Twilight coastal metropolis skyline with silhouetted palm trees and neon reflections"
             class="hero-bg-image"
             id="hero-bg-image"
@@ -292,7 +319,7 @@
             <div class="city-stage" id="city-stage">
               <div class="city-image-layer is-active" data-district-panel="coastal">
                 <img
-                  src="./src/assets/images/city_coastal_dusk_1797417787438.jpg"
+                  src="./src/assets/images/city_coastal_dusk_1797417787438.jpg?v=202612171604"
                   alt="Palm-lined coastal boulevard at dusk with subtle pink neon facade reflections"
                   class="city-photo"
                   referrerpolicy="no-referrer"
@@ -300,7 +327,7 @@
               </div>
               <div class="city-image-layer" data-district-panel="downtown">
                 <img
-                  src="./src/assets/images/city_downtown_rain_1797417787281.jpg"
+                  src="./src/assets/images/city_downtown_rain_1797417787281.jpg?v=202612171604"
                   alt="Rain-slicked metropolitan street canyon shrouded in low night mist"
                   class="city-photo"
                   referrerpolicy="no-referrer"
@@ -308,7 +335,7 @@
               </div>
               <div class="city-image-layer" data-district-panel="overpass">
                 <img
-                  src="./src/assets/images/city_overpass_horizon_1797417787802.jpg"
+                  src="./src/assets/images/city_overpass_horizon_1797417787802.jpg?v=202612171604"
                   alt="Elevated concrete highway overpasses leading toward a glowing downtown skyline"
                   class="city-photo"
                   referrerpolicy="no-referrer"
@@ -316,7 +343,7 @@
               </div>
               <div class="city-image-layer" data-district-panel="alley">
                 <img
-                  src="./src/assets/images/city_neon_alley_1797417789047.jpg"
+                  src="./src/assets/images/city_neon_alley_1797417789047.jpg?v=202612171604"
                   alt="Atmospheric backstreet alleyway with steam and distant pink neon puddle reflections"
                   class="city-photo"
                   referrerpolicy="no-referrer"
@@ -358,7 +385,7 @@
 
           <div class="three-fallback" id="three-fallback" hidden>
             <img
-              src="./src/assets/images/city_overpass_horizon_1797417787802.jpg"
+              src="./src/assets/images/city_overpass_horizon_1797417787802.jpg?v=202612171604"
               alt="Elevated dusk view of the city skyline"
               class="three-fallback-img"
               referrerpolicy="no-referrer"
@@ -461,7 +488,7 @@
       <section id="coming-soon" class="finale-section" aria-labelledby="finale-heading">
         <div class="finale-media" aria-hidden="true">
           <img
-            src="./src/assets/images/finale_skyline_1797417789538.jpg"
+            src="./src/assets/images/finale_skyline_1797417789538.jpg?v=202612171604"
             alt="Midnight coastal bay looking toward a distant illuminated city skyline"
             class="finale-bg-image"
             id="finale-bg-image"
@@ -496,6 +523,6 @@
     </footer>
 
     <!-- Modular Vanilla JavaScript -->
-    <script type="module" src="./js/main.js"></script>
+    <script type="module" src="./js/main.js?v=202612171604"></script>
   </body>
 </html>
