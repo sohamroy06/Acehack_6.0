@@ -3,21 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Something Is Cooking — The Sixth Edition</title>
+    <meta name="theme-color" content="#111116" />
     <meta
       name="description"
-      content="Coming soon. Something is cooking. A new chapter, a new world, a new story. The Sixth Edition."
+      content="A new chapter, a new world, a new story. Something is cooking for The Sixth Edition."
     />
-    <meta property="og:title" content="Something Is Cooking — The Sixth Edition" />
-    <meta
-      property="og:description"
-      content="Coming soon. Something is cooking. Stay tuned for the sixth edition."
-    />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#111116" />
-
-    <!-- Google Fonts: Yellowtail (Vice City Neon Script), Plus Jakarta Sans (Chalet-style UI) -->
+    <title>Something Is Cooking — The Sixth Edition</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -25,419 +16,171 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="https://fonts.cdnfonts.com/css/pricedown" />
-
-    <script type="importmap">
-      {
-        "imports": {
-          "gsap": "https://esm.sh/gsap@3.15.1",
-          "gsap/ScrollTrigger": "https://esm.sh/gsap@3.15.1/ScrollTrigger"
-        }
-      }
-    </script>
-
-    <!-- Modular Stylesheets -->
-    <link rel="stylesheet" href="./css/variables.css?v=202612171658" />
-    <link rel="stylesheet" href="./css/global.css?v=202612171658" />
-    <link rel="stylesheet" href="./css/navigation.css?v=202612171658" />
-    <link rel="stylesheet" href="./css/hero.css?v=202612171658" />
-    <link rel="stylesheet" href="./css/sections.css?v=202612171658" />
-    <link rel="stylesheet" href="./css/animations.css?v=202612171658" />
-    <link rel="stylesheet" href="./css/responsive.css?v=202612171658" />
+    <link rel="stylesheet" href="./css/variables.css" />
+    <link rel="stylesheet" href="./css/hackhers.css" />
   </head>
   <body>
     <a class="skip-link" href="#prologue">Skip to content</a>
 
-    <!-- Cinematic Intro Loader -->
-    <div id="intro-loader" class="intro-loader" aria-label="Loading experience" role="status">
-      <div class="loader-backdrop" aria-hidden="true">
-        <img
-          src="./src/assets/images/hero_skyline_1797417785939.jpg?v=202612171658"
-          alt=""
-          class="loader-backdrop-image"
-          fetchpriority="high"
-        />
-      </div>
-      <div class="loader-meta loader-meta-top" aria-hidden="true">
-        <span>COMING SOON</span>
-        <span class="loader-meta-center">THE SIXTH EDITION</span>
-        <span>EDITION VI</span>
-      </div>
-      <div class="loader-inner">
-        <span class="loader-script">Coming Soon</span>
-        <span class="loader-wordmark" aria-hidden="true">VI</span>
-        <span class="loader-edition">THE SIXTH EDITION</span>
-        <div
-          class="loader-progress"
-          id="loader-progress"
-          role="progressbar"
-          aria-label="Loading experience"
-          aria-valuemin="0"
-          aria-valuemax="100"
-          aria-valuenow="0"
-        >
-          <span class="loader-status" aria-hidden="true">LOADING</span>
-          <span class="loader-dots" aria-hidden="true">
-            <span class="loader-dot"></span>
-            <span class="loader-dot"></span>
-            <span class="loader-dot"></span>
-          </span>
-          <span class="loader-percent" id="loader-percent">00%</span>
-        </div>
-      </div>
-      <div class="loader-meta loader-meta-bottom" aria-hidden="true">
-        <span class="loader-tagline">A NEW CHAPTER. A NEW WORLD. A NEW STORY.</span>
-        <span>LOADING EXPERIENCE</span>
-      </div>
-    </div>
-
-    <!-- Subtle Analog Film Grain Overlay -->
-    <div class="film-grain" aria-hidden="true"></div>
-
-    <!-- Floating Navigation Bar -->
-    <header class="site-nav" id="site-nav">
-      <div class="nav-inner">
-        <a href="#prologue" class="nav-brand">EDITION VI</a>
-
-        <nav class="nav-links" aria-label="Primary sections">
-          <a href="#prologue" class="nav-link is-active" data-nav-target="prologue">Prologue</a>
-          <!-- <a href="#the-city" class="nav-link" data-nav-target="the-city">The City</a> -->
-          <a href="#sixth-edition" class="nav-link" data-nav-target="sixth-edition">Sixth Edition</a>
-          <a href="#coming-soon" class="nav-link" data-nav-target="coming-soon">Coming Soon</a>
-        </nav>
-
-        <button
-          type="button"
-          class="nav-toggle"
-          id="nav-toggle"
-          aria-expanded="false"
-          aria-controls="mobile-menu"
-          aria-label="Open navigation menu"
-        >
-          <span class="nav-toggle-line"></span>
-          <span class="nav-toggle-line"></span>
+    <header class="site-header">
+      <nav class="site-nav" aria-label="Primary sections">
+        <a class="nav-brand" href="#prologue">EDITION VI</a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
+          <span class="sr-only">Toggle navigation</span>
+          <span></span><span></span>
         </button>
-      </div>
-      <div class="nav-progress-track" aria-hidden="true">
-        <div class="nav-progress-bar" id="nav-progress-bar"></div>
-      </div>
+        <div class="nav-links" id="nav-links">
+          <a href="#prologue">Prologue</a>
+          <a href="#sixth-edition">Sixth Edition</a>
+          <a href="#coming-soon">Coming Soon</a>
+        </div>
+        <a class="nav-cta" href="#coming-soon">Stay Tuned</a>
+      </nav>
     </header>
 
-    <!-- Mobile Navigation Drawer -->
-    <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
-      <div class="mobile-menu-inner">
-        <span class="vice-script mobile-menu-script">Edition VI</span>
-        <nav class="mobile-menu-links" aria-label="Mobile sections">
-          <a href="#prologue" class="mobile-nav-link" data-nav-target="prologue">Prologue</a>
-          <!-- <a href="#the-city" class="mobile-nav-link" data-nav-target="the-city">The City</a> -->
-          <a href="#sixth-edition" class="mobile-nav-link" data-nav-target="sixth-edition">Sixth Edition</a>
-          <a href="#coming-soon" class="mobile-nav-link" data-nav-target="coming-soon">Coming Soon</a>
-        </nav>
-        <p class="mobile-menu-note">Something is cooking. Stay tuned.</p>
-      </div>
-    </div>
-
-    <main id="main-content">
-      <!-- EXPERIENCE A: CINEMATIC INTRODUCTION WITH LIVE ANIMATED BACKGROUND -->
-      <section id="prologue" class="hero-section" aria-labelledby="hero-title">
-        <!-- Layered Animated Cinema Backdrop -->
-        <div class="hero-media" id="hero-media" aria-hidden="true">
-          <img
-            src="./src/assets/images/hero_skyline_1797417785939.jpg?v=202612171658"
-            alt="Twilight coastal metropolis skyline with silhouetted palm trees and neon reflections"
-            class="hero-bg-image"
-            id="hero-bg-image"
-            referrerpolicy="no-referrer"
-          />
-
-          <!-- Live 60fps Atmospheric Canvas: moving boulevard traffic, water shimmer, searchlights & beacons -->
-          <canvas id="hero-cinema-canvas" class="hero-cinema-canvas"></canvas>
-
-          <div class="hero-scrim-base"></div>
-          <div class="hero-scrim-vignette"></div>
-
-          <!-- Layered Foreground Swaying Palm Silhouettes & Skyline -->
-          <svg
-            class="hero-foreground-svg"
-            viewBox="0 0 1440 900"
-            preserveAspectRatio="xMidYMax slice"
-            aria-hidden="true"
-          >
-            <path
-              d="M0 900 L0 795 L75 795 L75 748 L128 748 L128 810 L210 810 L210 772 L262 772 L262 822 L380 822 L380 838 L1045 838 L1045 792 L1098 792 L1098 730 L1158 730 L1158 776 L1206 776 L1206 704 L1278 704 L1278 768 L1335 768 L1335 742 L1395 742 L1395 786 L1440 786 L1440 900 Z"
-              fill="#111116"
-              opacity="0.82"
-            />
-            <g class="palm-sway-left" fill="#111116" opacity="0.94">
-              <path d="M98 900 C104 780 112 670 128 575 L140 578 C126 672 119 782 114 900 Z" />
-              <path d="M134 578 C100 548 56 544 18 566 C56 558 98 566 130 584 Z" />
-              <path d="M134 578 C108 532 68 512 26 520 C68 525 104 548 128 582 Z" />
-              <path d="M136 576 C132 528 110 492 78 476 C106 502 122 536 128 576 Z" />
-              <path d="M136 578 C164 532 204 514 246 526 C206 528 168 548 140 582 Z" />
-              <path d="M138 580 C176 556 220 558 256 584 C216 572 174 572 140 586 Z" />
-              <path d="M135 582 C156 602 184 622 202 652 C178 628 152 604 132 588 Z" />
-            </g>
-            <g class="palm-sway-right" fill="#111116" opacity="0.9">
-              <path d="M1325 900 C1316 805 1306 725 1292 648 L1302 645 C1317 724 1329 804 1338 900 Z" />
-              <path d="M1296 648 C1262 624 1222 624 1188 644 C1224 636 1262 640 1294 654 Z" />
-              <path d="M1296 646 C1272 606 1236 590 1200 598 C1236 602 1268 622 1292 650 Z" />
-              <path d="M1298 646 C1324 608 1360 594 1398 606 C1362 608 1328 624 1302 650 Z" />
-              <path d="M1300 648 C1336 630 1378 634 1412 658 C1376 646 1338 644 1302 654 Z" />
-            </g>
-          </svg>
+    <main>
+      <section class="hero" id="prologue" aria-labelledby="hero-title">
+        <div class="hero-atmosphere" aria-hidden="true">
+          <div class="city-glow glow-one"></div>
+          <div class="city-glow glow-two"></div>
         </div>
 
-        <!-- Hero Typography Lockup (GTA Vice City Script + GTA V Heavy Condensed) -->
-        <div class="hero-container">
-          <div class="hero-main">
-            <div class="hero-script-kicker js-hero-reveal">
-              <span class="vice-script">Coming Soon</span>
-            </div>
-
-            <h1 id="hero-title" class="hero-title">
-              <span class="hero-title-line"><span class="js-hero-line">SOMETHING</span></span>
-              <span class="hero-title-line"
-                ><span class="js-hero-line">IS COOKING<span class="accent-dot">.</span></span></span
-              >
-            </h1>
-
-            <p class="hero-sub js-hero-reveal">A NEW CHAPTER. A NEW WORLD. A NEW STORY.</p>
-          </div>
-
-          <!-- Clean Typographic Edition Stamp (No HUD corner brackets) -->
-          <div class="hero-edition-stamp js-hero-reveal" aria-label="The Sixth Edition">
-            <span class="edition-stamp-num">VI</span>
-            <span class="edition-stamp-label">THE SIXTH EDITION</span>
-          </div>
+        <div class="hero-lockup">
+          <span class="script-label">Coming Soon</span>
+          <h1 id="hero-title">SOMETHING<br />IS COOKING<span>.</span></h1>
+          <p class="hero-subtitle">A NEW CHAPTER. A NEW WORLD. A NEW STORY.</p>
         </div>
 
-        <!-- Subtle Scroll Invitation -->
-        <a href="#sixth-edition" class="hero-scroll-cue js-hero-reveal" aria-label="Scroll to explore The Sixth Edition">
-          <span class="scroll-cue-text">Explore</span>
-          <span class="scroll-line" aria-hidden="true">
-            <span class="scroll-line-inner"></span>
-          </span>
+        <a class="button hero-button" href="#coming-soon">Stay Tuned</a>
+        <a class="scroll-hint" href="#sixth-edition" aria-label="Explore The Sixth Edition">
+          <span></span>
         </a>
       </section>
 
-      <!-- City experience temporarily disabled; retain this markup for future use.
-      <section id="the-city" class="section city-section" aria-labelledby="city-heading">
-        <div class="section-container">
-          <div class="section-header js-scroll-reveal">
-            <div class="section-header-left">
-              <span class="vice-script section-script">Four Districts</span>
-              <h2 id="city-heading" class="section-title">THE CITY</h2>
+      <section class="edition section-screen" id="sixth-edition" aria-labelledby="edition-title">
+        <div class="edition-heading">
+          <span class="script-label">Next Chapter</span>
+          <h2 id="edition-title">THE SIXTH<br />EDITION<span>.</span></h2>
+        </div>
+
+        <div class="edition-content">
+          <p class="edition-copy">
+            <strong>Five eras</strong> shaped the streets before tonight. What comes next
+            <strong>rewrites the entire skyline</strong>—unannounced, unmistakable, and already in
+            motion.
+          </p>
+          <div class="edition-stats">
+            <h3>Before tonight we had...</h3>
+            <div class="stat-grid">
+              <div class="stat"><strong class="counter" data-target="5">5</strong><span>Eras</span></div>
+              <div class="stat"><strong class="counter" data-target="1">1</strong><span>New World</span></div>
+              <div class="stat"><strong class="counter" data-target="1">1</strong><span>New Story</span></div>
             </div>
-            <p class="section-intro">
-              Four faces of an unnamed metropolis after sundown—from palm-lined coastal avenues to
-              rain-slicked downtown canyons and concrete overpass horizons.
+          </div>
+        </div>
+
+        <ul class="edition-beats">
+          <li class="edition-beat is-open">
+            <button type="button" class="beat-toggle" aria-expanded="true">
+              <span>A NEW WORLD</span><span aria-hidden="true"></span>
+            </button>
+            <p>
+              Oceanfront neon dusk collides with towering concrete canyons to set the stage for a
+              completely new chapter.
             </p>
-          </div>
-
-          <div class="city-controls-bar js-scroll-reveal">
-            <div class="district-tabs" role="tablist" aria-label="City districts">
-              <button
-                type="button"
-                role="tab"
-                class="district-tab is-active"
-                aria-selected="true"
-                data-district="coastal"
-              >
-                Coastal Dusk
-              </button>
-              <button
-                type="button"
-                role="tab"
-                class="district-tab"
-                aria-selected="false"
-                data-district="downtown"
-              >
-                Downtown Rain
-              </button>
-              <button
-                type="button"
-                role="tab"
-                class="district-tab"
-                aria-selected="false"
-                data-district="overpass"
-              >
-                Overpass Horizon
-              </button>
-              <button
-                type="button"
-                role="tab"
-                class="district-tab"
-                aria-selected="false"
-                data-district="alley"
-              >
-                Neon Alley
-              </button>
-            </div>
-
-            <div class="district-step-arrows">
-              <button
-                type="button"
-                class="step-btn"
-                id="district-prev"
-                aria-label="Previous city district"
-              >
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <path
-                    d="M15 18L9 12L15 6"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="square"
-                  />
-                </svg>
-              </button>
-              <span class="district-counter" id="district-counter">01 / 04</span>
-              <button
-                type="button"
-                class="step-btn"
-                id="district-next"
-                aria-label="Next city district"
-              >
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <path
-                    d="M9 18L15 12L9 6"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="square"
-                  />
-                </svg>
-              </button>
-            </div>
-          </div>
-
-          <div class="city-stage-wrapper js-scroll-reveal" id="city-stage-wrapper">
-            <div class="city-stage" id="city-stage">
-              <div class="city-image-layer is-active" data-district-panel="coastal">
-                <img
-                  src="./src/assets/images/city_coastal_dusk_1797417787438.jpg?v=202612171658"
-                  alt="Palm-lined coastal boulevard at dusk with subtle pink neon facade reflections"
-                  class="city-photo"
-                  referrerpolicy="no-referrer"
-                />
-              </div>
-              <div class="city-image-layer" data-district-panel="downtown">
-                <img
-                  src="./src/assets/images/city_downtown_rain_1797417787281.jpg?v=202612171658"
-                  alt="Rain-slicked metropolitan street canyon shrouded in low night mist"
-                  class="city-photo"
-                  referrerpolicy="no-referrer"
-                />
-              </div>
-              <div class="city-image-layer" data-district-panel="overpass">
-                <img
-                  src="./src/assets/images/city_overpass_horizon_1797417787802.jpg?v=202612171658"
-                  alt="Elevated concrete highway overpasses leading toward a glowing downtown skyline"
-                  class="city-photo"
-                  referrerpolicy="no-referrer"
-                />
-              </div>
-              <div class="city-image-layer" data-district-panel="alley">
-                <img
-                  src="./src/assets/images/city_neon_alley_1797417789047.jpg?v=202612171658"
-                  alt="Atmospheric backstreet alleyway with steam and distant pink neon puddle reflections"
-                  class="city-photo"
-                  referrerpolicy="no-referrer"
-                />
-              </div>
-
-              <div class="city-stage-scrim" aria-hidden="true"></div>
-
-              <div class="city-caption-bar">
-                <span class="vice-script city-caption-script" id="district-mood">Twilight Boulevard</span>
-                <h3 class="city-caption-title" id="district-title">COASTAL DUSK</h3>
-                <p class="city-caption-desc" id="district-desc">
-                  Ocean air, towering palms in silhouette, and the warm glow of dusk settling over wet asphalt.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-      -->
-
-      <!-- EXPERIENCE B · SECTION 1: THE SIXTH EDITION (REDESIGNED GTA EDITORIAL POSTER SPREAD) -->
-      <section id="sixth-edition" class="section edition-section" aria-labelledby="edition-heading">
-        <div class="section-container">
-          <div class="edition-spread">
-            <div class="edition-poster-col js-scroll-reveal" aria-hidden="true">
-              <div class="edition-poster-frame">
-                <span class="edition-big-num">VI</span>
-                <span class="vice-script edition-poster-script">Sixth Edition</span>
-              </div>
-            </div>
-
-            <div class="edition-copy-col js-scroll-reveal">
-              <span class="vice-script section-script">Next Chapter</span>
-              <h2 id="edition-heading" class="section-title edition-headline">THE SIXTH EDITION.</h2>
-              <p class="edition-lead">
-                Five eras shaped the streets before tonight. What comes next rewrites the entire
-                skyline—unannounced, unmistakable, and already in motion.
-              </p>
-
-              <div class="edition-beats">
-                <div class="edition-beat">
-                  <h3 class="beat-title">A NEW WORLD</h3>
-                  <p class="beat-body">
-                    Oceanfront neon dusk collides with towering concrete canyons to set the stage
-                    for a completely new chapter.
-                  </p>
-                </div>
-
-                <div class="edition-beat">
-                  <h3 class="beat-title">A NEW STORY</h3>
-                  <p class="beat-body">
-                    No names revealed. No dates shared. Only the clear signal that something huge
-                    is quietly coming together.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+          </li>
+          <li class="edition-beat">
+            <button type="button" class="beat-toggle" aria-expanded="false">
+              <span>A NEW STORY</span><span aria-hidden="true"></span>
+            </button>
+            <p>
+              No names revealed. No dates shared. Only the clear signal that something huge is
+              quietly coming together.
+            </p>
+          </li>
+        </ul>
       </section>
 
-      <!-- EXPERIENCE B · SECTION 4: COMING SOON -->
-      <section id="coming-soon" class="finale-section" aria-labelledby="finale-heading">
-        <div class="finale-media" aria-hidden="true">
-          <img
-            src="./src/assets/images/finale_skyline_1797417789538.jpg?v=202612171658"
-            alt="Midnight coastal bay looking toward a distant illuminated city skyline"
-            class="finale-bg-image"
-            id="finale-bg-image"
-            referrerpolicy="no-referrer"
-          />
-          <div class="finale-scrim"></div>
+      <section class="finale section-screen" id="coming-soon" aria-labelledby="finale-title">
+        <div class="finale-atmosphere" aria-hidden="true">
+          <div class="finale-glow"></div>
+          <div class="finale-cityline">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
         </div>
-
-        <div class="finale-content section-container">
-          <span class="vice-script finale-script js-scroll-reveal">The Sixth Edition</span>
-
-          <h2 id="finale-heading" class="finale-title js-scroll-reveal">
-            <span>SOMETHING BIG</span>
-            <span>IS ON THE WAY<span class="accent-dot">.</span></span>
-          </h2>
-
-          <p class="finale-stay-tuned js-scroll-reveal">STAY TUNED.</p>
+        <div class="finale-content">
+          <span class="script-label">The Sixth Edition</span>
+          <h2 id="finale-title">SOMETHING BIG<br />IS ON THE WAY<span>.</span></h2>
+          <p>STAY TUNED.</p>
         </div>
       </section>
     </main>
 
-    <!-- Minimal Footer -->
     <footer class="site-footer">
-      <div class="footer-inner">
-        <div class="footer-left">
-          <span class="footer-brand">THE SIXTH EDITION</span>
-          <span class="meta-sep" aria-hidden="true">·</span>
-          <span class="footer-status">COMING SOON</span>
-        </div>
-        <a href="#prologue" class="footer-top-link">Back to top</a>
-      </div>
+      <span>THE SIXTH EDITION <i>·</i> COMING SOON</span>
+      <a href="#prologue">Back to top ↑</a>
     </footer>
 
-    <!-- Modular Vanilla JavaScript -->
-    <script type="module" src="./js/main.js?v=202612171658"></script>
+    <script>
+      const menuButton = document.querySelector('.menu-toggle');
+      const navLinks = document.querySelector('.nav-links');
+      const beatItems = [...document.querySelectorAll('.edition-beat')];
+
+      menuButton.addEventListener('click', () => {
+        const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
+        menuButton.setAttribute('aria-expanded', String(!isOpen));
+        navLinks.classList.toggle('is-open', !isOpen);
+      });
+
+      navLinks.addEventListener('click', (event) => {
+        if (event.target.closest('a')) {
+          menuButton.setAttribute('aria-expanded', 'false');
+          navLinks.classList.remove('is-open');
+        }
+      });
+
+      beatItems.forEach((item) => {
+        const button = item.querySelector('.beat-toggle');
+        button.addEventListener('click', () => {
+          const willOpen = !item.classList.contains('is-open');
+          beatItems.forEach((beat) => {
+            beat.classList.remove('is-open');
+            beat.querySelector('.beat-toggle').setAttribute('aria-expanded', 'false');
+          });
+          if (willOpen) {
+            item.classList.add('is-open');
+            button.setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
+
+      const counters = document.querySelectorAll('.counter');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reducedMotion || !('IntersectionObserver' in window)) {
+        counters.forEach((counter) => {
+          counter.textContent = counter.dataset.target;
+        });
+      } else {
+        const counterObserver = new IntersectionObserver((entries, observer) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            observer.unobserve(entry.target);
+            const counter = entry.target;
+            const target = Number(counter.dataset.target);
+            const start = performance.now();
+            const tick = (now) => {
+              const progress = Math.min(1, (now - start) / 1000);
+              counter.textContent = String(Math.round(target * progress));
+              if (progress < 1) requestAnimationFrame(tick);
+            };
+            requestAnimationFrame(tick);
+          });
+        });
+        counters.forEach((counter) => {
+          counter.textContent = '0';
+          counterObserver.observe(counter);
+        });
+      }
+    </script>
   </body>
 </html>
