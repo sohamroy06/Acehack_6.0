@@ -80,6 +80,15 @@ button {
   z-index: 10;
   inset: 0 0 auto;
   padding: 0.9rem clamp(1rem, 2.5vw, 2rem);
+  border-bottom: 1px solid var(--color-border);
+  background: linear-gradient(
+    110deg,
+    rgba(17, 17, 22, 0.84) 0%,
+    rgba(27, 27, 34, 0.78) 52%,
+    rgba(17, 17, 22, 0.84) 100%
+  );
+  -webkit-backdrop-filter: blur(16px) saturate(135%);
+  backdrop-filter: blur(16px) saturate(135%);
 }
 
 .site-nav {
@@ -95,6 +104,22 @@ button {
   font-family: var(--display);
   font-size: 1.15rem;
   letter-spacing: 0.04em;
+}
+
+.header-logo {
+  position: relative;
+  flex: 0 0 auto;
+  width: clamp(5.5rem, 10vw, 8rem);
+  aspect-ratio: 3.2;
+  margin-left: auto;
+  overflow: hidden;
+}
+
+.header-logo img {
+  position: absolute;
+  width: 272.8%;
+  max-width: none;
+  transform: translate(-31.28%, -36.35%);
 }
 
 .nav-links {
@@ -113,24 +138,6 @@ button {
 .nav-links a:hover,
 .nav-links a:focus-visible {
   color: var(--paper);
-}
-
-.nav-cta {
-  margin-left: auto;
-  margin-right: 0;
-  padding: 0.5rem 1.1rem;
-  border: 1px solid var(--pink);
-  border-radius: 999px;
-  background: var(--pink-soft);
-  box-shadow: 0 0 18px rgba(232, 76, 145, 0.25);
-  font-size: 0.85rem;
-  font-weight: 700;
-  transition: background 180ms ease, box-shadow 180ms ease;
-}
-
-.nav-cta:hover {
-  background: var(--pink);
-  box-shadow: 0 0 26px rgba(232, 76, 145, 0.46);
 }
 
 .menu-toggle {
@@ -588,11 +595,6 @@ button {
     font-size: 0.95rem;
   }
 
-  .nav-cta {
-    padding: 0.45rem 0.8rem;
-    font-size: 0.75rem;
-  }
-
   .hero-lockup {
     top: 27%;
     width: min(90%, 850px);
@@ -704,13 +706,6 @@ button {
 
   .nav-links a {
     padding: 0.65rem 0;
-  }
-
-  .nav-cta {
-    margin-left: auto;
-    margin-right: 0;
-    padding: 0.45rem 0.8rem;
-    font-size: 0.76rem;
   }
 
   .hero,
